@@ -1,6 +1,7 @@
 use crate::types::c_int;
 
 unsafe extern "C" {
+    /// Close a file descriptor. Returns `0` on success, `-1` on error.
     pub fn close(fd: c_int) -> c_int;
 }
 

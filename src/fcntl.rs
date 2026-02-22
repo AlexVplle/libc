@@ -1,10 +1,16 @@
 use crate::types::c_int;
 
+/// Read the file descriptor flags.
 pub const F_GETFD: c_int = 1;
+
+/// Set the file descriptor flags.
 pub const F_SETFD: c_int = 2;
+
+/// Close the file descriptor on exec.
 pub const FD_CLOEXEC: c_int = 1;
 
 unsafe extern "C" {
+    /// Manipulate a file descriptor. Returns `-1` on error.
     pub fn fcntl(fd: c_int, cmd: c_int, ...) -> c_int;
 }
 
